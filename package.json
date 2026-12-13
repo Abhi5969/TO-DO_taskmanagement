@@ -1,0 +1,18 @@
+{
+  "name": "to-do-taskmanagement",
+  "version": "1.0.0",
+  "description": "To Do task management CURD application",
+  "author": "Abhi",
+  "type": "commonjs",
+  "main": "app.js",
+  "scripts": {
+    "test": "test",
+    "start": "nodemon app.js"
+  },
+  "dependencies": {
+    "crypto": "^1.0.1",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "nodemon": "^3.1.14"
+  }
+}

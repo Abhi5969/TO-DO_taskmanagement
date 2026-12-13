@@ -1,0 +1,48 @@
+<%- include('../layout/header.ejs')%>
+    </head>
+
+    <body>
+        <div>
+            <%- include('../layout/nav.ejs')%>
+        </div>
+        <div class="container py-5" style="max-width: 750px;">
+            <h1 class="mb-4">Edit Task</h1>
+            <form action="/user/edit-task" method="POST">
+                <input type="hidden" name="task_id" value="<%= data.id %>">
+
+                <div class="mb-3">
+                    <label class="form-label" for="task_title">Task Title (cannot be changed)</label>
+                    <input type="text" class="form-control" id="task_title" value="<%= data.task_title %>" readonly>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="assignment_date">Assignment Date (cannot be changed)</label>
+                    <input type="date" class="form-control" id="assignment_date" value="<%= data.assignment_date %>"
+                        readonly>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="task_desc">Description</label>
+                    <textarea class="form-control" id="task_desc" name="task_desc" rows="3"
+                        required><%= data.task_desc %></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="team_members">Number of Team Members</label>
+                    <input type="number" class="form-control" id="team_members" name="team_members" min="1" step="1"
+                        value="<%= data.team_members %>" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="completion_date">Completion Date</label>
+                    <input type="date" class="form-control" id="completion_date" name="completion_date"
+                        value="<%= data.completion_date || '' %>">
+                </div>
+
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <a href="/admin/tasks" class="btn btn-secondary">Cancel</a>
+            </form>
+        </div>
+        <%- include('../layout/footer.ejs')%>
+    </body>
+
+    </html>
